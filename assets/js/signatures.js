@@ -35,11 +35,15 @@
     { key: 'website',   label: 'Website',   badge: 'W',  brand: '#334155', placeholder: 'https://yourcompany.com' },
     { key: 'linkedin',  label: 'LinkedIn',  badge: 'in', brand: '#0a66c2', placeholder: 'https://linkedin.com/in/you' },
     { key: 'x',         label: 'X (Twitter)', badge: 'X', brand: '#0f1419', placeholder: 'https://x.com/you' },
+    { key: 'telegram',  label: 'Telegram',  badge: 'TG', brand: '#2aabee', placeholder: '@handle or https://t.me/handle' },
+    { key: 'discord',   label: 'Discord',   badge: 'DC', brand: '#5865f2', placeholder: 'https://discord.gg/your-server' },
     { key: 'instagram', label: 'Instagram', badge: 'IG', brand: '#c13584', placeholder: 'https://instagram.com/you' },
     { key: 'facebook',  label: 'Facebook',  badge: 'f',  brand: '#1877f2', placeholder: 'https://facebook.com/you' },
     { key: 'youtube',   label: 'YouTube',   badge: 'YT', brand: '#ff0000', placeholder: 'https://youtube.com/@you' },
     { key: 'github',    label: 'GitHub',    badge: 'GH', brand: '#24292e', placeholder: 'https://github.com/you' },
     { key: 'tiktok',    label: 'TikTok',    badge: 'TT', brand: '#111111', placeholder: 'https://tiktok.com/@you' },
+    { key: 'substack',  label: 'Substack',  badge: 'ST', brand: '#ff6719', placeholder: 'you.substack.com' },
+    { key: 'calendly',  label: 'Calendly',  badge: 'CL', brand: '#006bff', placeholder: 'https://calendly.com/you/intro' },
     { key: 'whatsapp',  label: 'WhatsApp',  badge: 'WA', brand: '#25d366', placeholder: '+1 555 000 1234' }
   ];
 
@@ -68,7 +72,8 @@
       website: 'https://northbeam.io',
       linkedin: 'https://linkedin.com/in/avachen',
       x: 'https://x.com/avachen',
-      instagram: '', facebook: '', youtube: '', github: '', tiktok: '', whatsapp: ''
+      telegram: '', discord: '', instagram: '', facebook: '', youtube: '',
+      github: '', tiktok: '', substack: '', calendly: '', whatsapp: ''
     },
     cta: { enabled: true, text: 'See how we 3x reply rates', label: 'Book a demo', url: 'https://northbeam.io/demo' },
     disclaimer: ''
@@ -117,6 +122,31 @@
   function telHref(num) {
     var clean = trim(num).replace(/[^\d+]/g, '');
     return 'tel:' + clean;
+  }
+
+  // Per-network href normalization — be forgiving about what users paste.
+  function networkHref(network, raw) {
+    raw = trim(raw);
+    if (!raw) return '';
+    switch (network.key) {
+      case 'whatsapp':
+        return 'https://wa.me/' + raw.replace(/[^\d]/g, '');
+      case 'telegram':
+        if (/^https?:\/\//i.test(raw)) return raw;
+        if (/^t\.me\//i.test(raw)) return 'https://' + raw;
+        return 'https://t.me/' + raw.replace(/^@/, '');
+      case 'discord':
+        if (/^https?:\/\//i.test(raw)) return raw;
+        if (/^discord\.gg\//i.test(raw)) return 'https://' + raw;
+        if (/^discord\.com\/invite\//i.test(raw)) return 'https://' + raw;
+        return 'https://discord.gg/' + raw.replace(/^\//, '');
+      case 'substack':
+        if (/^https?:\/\//i.test(raw)) return raw;
+        if (/\./.test(raw)) return 'https://' + raw;
+        return 'https://' + raw + '.substack.com';
+      default:
+        return ensureProtocol(raw);
+    }
   }
 
   function fontStack(design) {
@@ -206,9 +236,7 @@
     NETWORKS.forEach(function (n) {
       var raw = trim(d.socials[n.key]);
       if (!raw) return;
-      var href = n.key === 'whatsapp'
-        ? 'https://wa.me/' + raw.replace(/[^\d]/g, '')
-        : ensureProtocol(raw);
+      var href = networkHref(n, raw);
       if (!href) return;
       var bg, color, border;
       if (g.socialStyle === 'brand') {
@@ -235,7 +263,7 @@
     NETWORKS.forEach(function (n) {
       var raw = trim(d.socials[n.key]);
       if (!raw || n.key === 'website') return;
-      items.push('<a href="' + esc(ensureProtocol(raw)) + '" target="_blank" ' +
+      items.push('<a href="' + esc(networkHref(n, raw)) + '" target="_blank" ' +
         'style="color:' + g.accent + ';text-decoration:none;font-weight:bold;">' + esc(n.label) + '</a>');
     });
     return items.join('<span style="color:#c9ced8;"> &middot; </span>');
@@ -409,6 +437,7 @@
         (trim(d.title) ? '<div style="font-size:' + (base - 1) + 'px;color:' + g.muted + ';padding:1px 0 6px;">' + esc(trim(d.title)) + '</div>' : '') +
         contactStack(d, g) +
         '<div style="padding-top:7px;">' + socialBadges(d, g) + '</div>' +
+        ctaBlock(d, g) +
       '</td>' + logoCell + '</tr></table>';
     return html + disclaimerBlock(d, g);
   }
@@ -437,9 +466,10 @@
     if (trim(d.email)) lines.push('E ' + trim(d.email));
     if (trim(d.phone)) lines.push('P ' + trim(d.phone));
     if (trim(d.website)) lines.push('W ' + ensureProtocol(d.website));
-    ['linkedin', 'x', 'instagram', 'facebook', 'youtube', 'github'].forEach(function (k) {
-      var v = trim((d.socials || {})[k]);
-      if (v) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + ensureProtocol(v));
+    NETWORKS.forEach(function (n) {
+      if (n.key === 'website') return;
+      var v = trim((d.socials || {})[n.key]);
+      if (v) lines.push(n.label + ': ' + networkHref(n, v));
     });
     if (trim(d.disclaimer)) { lines.push(''); lines.push(trim(d.disclaimer)); }
     return lines.join('\n');
@@ -461,6 +491,16 @@
       name: 'Priya Raman', title: 'Senior Product Designer', company: 'Craftwork Co.',
       email: 'priya@craftwork.design', phone: '+1 206 555 0147', website: 'https://craftwork.design',
       socials: { website: 'https://craftwork.design', instagram: 'https://instagram.com/priya.makes', github: 'https://github.com/priyaraman' }
+    },
+    {
+      name: 'Dana Whitfield', title: 'Investor Relations', company: 'Fernline Capital',
+      email: 'dana@fernline.vc', phone: '+1 212 555 0166', website: 'https://fernline.vc',
+      socials: { website: 'https://fernline.vc', linkedin: 'https://linkedin.com/in/danawhitfield', x: 'https://x.com/danawhitfield' }
+    },
+    {
+      name: 'Ravi Osei', title: 'Co-Founder', company: 'Meridian Protocol',
+      email: 'ravi@meridian.xyz', phone: '', website: 'https://meridian.xyz',
+      socials: { website: 'https://meridian.xyz', x: 'https://x.com/ravibuilds', telegram: '@raviosei', discord: 'meridian' }
     }
   ];
 
@@ -480,6 +520,91 @@
       d.logo = '';
     }
     return d;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Role presets — one-click personas that prefill role-specific fields  */
+  /* (never touches name, email, phone or photo).                         */
+  /* ------------------------------------------------------------------ */
+
+  var VC_DISCLAIMER = 'This message and any attachments are confidential and intended solely for the addressee. ' +
+    'Nothing herein constitutes an offer to sell, or a solicitation of an offer to buy, any security, token or investment product. ' +
+    'If you received this in error, please notify the sender and delete all copies.';
+
+  var ROLE_PRESETS = [
+    {
+      id: 'custom',
+      label: 'Custom — keep my details',
+      target: null
+    },
+    {
+      id: 'web3-founder',
+      label: 'Web3 — Founder / Protocol',
+      template: 'modern',
+      data: {
+        title: 'Co-Founder & CEO',
+        company: 'Meridian Protocol',
+        website: 'https://meridian.xyz',
+        cta: { enabled: true, text: 'Mainnet is live on 12 chains', label: 'Read the docs', url: 'https://docs.meridian.xyz' },
+        socials: { website: 'https://meridian.xyz', x: 'https://x.com/meridian_xyz', telegram: '@meridian', discord: 'meridian' }
+      }
+    },
+    {
+      id: 'web3-growth',
+      label: 'Web3 — Growth & Community',
+      template: 'banner',
+      data: {
+        title: 'Head of Growth',
+        company: 'Meridian Protocol',
+        website: 'https://meridian.xyz',
+        cta: { enabled: true, text: '30k builders already in the community', label: 'Join the Discord', url: 'https://discord.gg/meridian' },
+        socials: { website: 'https://meridian.xyz', x: 'https://x.com/meridian_xyz', telegram: '@meridian', discord: 'meridian', youtube: 'https://youtube.com/@meridian' }
+      }
+    },
+    {
+      id: 'vc-ir',
+      label: 'VC — Investor Relations',
+      template: 'corporate',
+      data: {
+        title: 'Investor Relations',
+        company: 'Fernline Capital',
+        website: 'https://fernline.vc',
+        cta: { enabled: true, text: 'Fund III materials available on request', label: 'Book a call', url: 'https://calendly.com/ir-fernline/intro' },
+        socials: { website: 'https://fernline.vc', linkedin: 'https://linkedin.com/company/fernline-capital', calendly: 'https://calendly.com/ir-fernline/intro' },
+        disclaimer: VC_DISCLAIMER
+      }
+    },
+    {
+      id: 'vc-scout',
+      label: 'VC — Scout',
+      template: 'modern',
+      data: {
+        title: 'Scout',
+        company: 'Fernline Capital',
+        website: 'https://fernline.vc',
+        cta: { enabled: true, text: 'Writing pre-seed checks into web3 infra', label: 'Pitch us', url: 'https://fernline.vc/pitch' },
+        socials: { website: 'https://fernline.vc', linkedin: 'https://linkedin.com/in/you', x: 'https://x.com/you', telegram: '@you' }
+      }
+    },
+    {
+      id: 'deal-flow',
+      label: 'VC — Deal Flow Manager',
+      template: 'banner',
+      data: {
+        title: 'Deal Flow Manager',
+        company: 'Fernline Capital',
+        website: 'https://fernline.vc',
+        cta: { enabled: true, text: 'Reviewing pre-seed & seed decks weekly', label: 'Submit your deck', url: 'https://fernline.vc/submit-deck' },
+        socials: { website: 'https://fernline.vc', linkedin: 'https://linkedin.com/in/you', x: 'https://x.com/you', calendly: 'https://calendly.com/dealflow/15min' }
+      }
+    }
+  ];
+
+  function rolePreset(id) {
+    for (var i = 0; i < ROLE_PRESETS.length; i++) {
+      if (ROLE_PRESETS[i].id === id) return ROLE_PRESETS[i];
+    }
+    return null;
   }
 
   // Canvas monogram (browser only) — generates a placeholder avatar as a data URL.
@@ -509,10 +634,13 @@
     DEFAULT_DATA: DEFAULT_DATA,
     DEFAULT_DESIGN: DEFAULT_DESIGN,
     SAMPLES: SAMPLES,
+    ROLE_PRESETS: ROLE_PRESETS,
     esc: esc,
+    networkHref: networkHref,
     buildSignature: buildSignature,
     buildPlainText: buildPlainText,
     sampleData: sampleData,
+    rolePreset: rolePreset,
     monogramDataURL: monogramDataURL
   };
 });

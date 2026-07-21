@@ -29,6 +29,22 @@ Or simply open `index.html` in a browser.
 
 Classic · Centered · Minimal (image-free) · Modern · Promoter (CTA banner) · Corporate (logo + disclaimer)
 
+## Role presets
+
+One-click personas that fill title, company, socials and CTA — without touching your
+name, email or photo. Deep-linkable via `editor.html?preset=<id>`:
+
+- `web3-founder` — Web3 Founder / Protocol (X, Telegram, Discord · docs CTA)
+- `web3-growth` — Web3 Growth & Community (Discord-invite banner)
+- `vc-ir` — VC Investor Relations (Calendly + confidentiality disclaimer)
+- `vc-scout` — VC Scout ("Pitch us" button)
+- `deal-flow` — VC Deal Flow Manager ("Submit your deck" banner)
+
+Networks supported: Website, LinkedIn, X, Telegram, Discord, Instagram, Facebook,
+YouTube, GitHub, TikTok, Substack, Calendly, WhatsApp — with forgiving link
+normalization (`@handle` → `t.me/…`, invite code → `discord.gg/…`, bare name →
+`….substack.com`).
+
 ## Export options
 
 - **Copy signature** — rich `text/html` clipboard copy; paste straight into Gmail / Outlook / Apple Mail / Yahoo

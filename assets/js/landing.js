@@ -32,7 +32,7 @@
     if (!wrap) return;
     wrap.innerHTML = '';
     S.TEMPLATES.forEach(function (t, i) {
-      var d = sampleWithAvatar(i % 3, t.id);
+      var d = sampleWithAvatar(i % S.SAMPLES.length, t.id);
       var html = S.buildSignature(d, previewDesign);
       var card = document.createElement('article');
       card.className = 'g-card reveal';

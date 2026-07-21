@@ -40,6 +40,10 @@
 
     <!-- Details -->
     <section class="tab-page active" id="tab_details">
+      <div class="field preset-field">
+        <label for="rolePreset">Start from a role preset <span class="hint">fills title, socials &amp; CTA — keeps your name/email</span></label>
+        <select id="rolePreset"></select>
+      </div>
       <div class="field"><label for="f_name">Full name</label><input id="f_name" type="text" autocomplete="off"></div>
       <div class="field"><label for="f_title">Job title</label><input id="f_title" type="text" autocomplete="off"></div>
       <div class="field"><label for="f_company">Company</label><input id="f_company" type="text" autocomplete="off"></div>
@@ -128,16 +132,9 @@
 
     <!-- Social -->
     <section class="tab-page" id="tab_social">
-      <p class="muted small">Leave a field blank and its icon disappears — clean signatures only show what exists.</p>
-      <div class="field"><label for="s_website">Website</label><input id="s_website" type="text" placeholder="https://yourcompany.com" autocomplete="off"></div>
-      <div class="field"><label for="s_linkedin">LinkedIn</label><input id="s_linkedin" type="text" placeholder="https://linkedin.com/in/you" autocomplete="off"></div>
-      <div class="field"><label for="s_x">X (Twitter)</label><input id="s_x" type="text" placeholder="https://x.com/you" autocomplete="off"></div>
-      <div class="field"><label for="s_instagram">Instagram</label><input id="s_instagram" type="text" placeholder="https://instagram.com/you" autocomplete="off"></div>
-      <div class="field"><label for="s_facebook">Facebook</label><input id="s_facebook" type="text" placeholder="https://facebook.com/you" autocomplete="off"></div>
-      <div class="field"><label for="s_youtube">YouTube</label><input id="s_youtube" type="text" placeholder="https://youtube.com/@you" autocomplete="off"></div>
-      <div class="field"><label for="s_github">GitHub</label><input id="s_github" type="text" placeholder="https://github.com/you" autocomplete="off"></div>
-      <div class="field"><label for="s_tiktok">TikTok</label><input id="s_tiktok" type="text" placeholder="https://tiktok.com/@you" autocomplete="off"></div>
-      <div class="field"><label for="s_whatsapp">WhatsApp</label><input id="s_whatsapp" type="text" placeholder="+1 555 000 1234" autocomplete="off"></div>
+      <p class="muted small">Leave a field blank and its icon disappears — clean signatures only show what exists.
+        Telegram accepts <code>@handle</code>, Discord accepts an invite link or code.</p>
+      <div id="socialFields"></div>
     </section>
   </aside>
 

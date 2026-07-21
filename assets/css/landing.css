@@ -350,6 +350,16 @@ p { margin: 0; }
 @media (max-width: 1000px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .feat-grid { grid-template-columns: 1fr; } }
 
+/* ============ role presets ============ */
+.roles-grid { margin-top: 40px; }
+.role-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.role-card p { flex: 1; }
+.role-cta {
+  display: inline-block; margin-top: 14px;
+  font-size: 13px; font-weight: 700; color: #b0a6ff;
+}
+.role-card:hover .role-cta { color: #d3cbff; }
+
 /* ============ clients ============ */
 .client-chips {
   display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;

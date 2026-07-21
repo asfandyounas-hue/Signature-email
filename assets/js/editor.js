@@ -34,9 +34,11 @@
   state.design = Object.assign({}, base.design, state.design || {});
   if (!S.TEMPLATES.some(function (t) { return t.id === state.data.template; })) state.data.template = 'classic';
 
-  // ?template=modern → preselect a template from the landing gallery
+  // ?template=modern → preselect a template; ?preset=vc-scout → apply a role preset
+  var params = null;
   try {
-    var q = new URLSearchParams(location.search).get('template');
+    params = new URLSearchParams(location.search);
+    var q = params.get('template');
     if (q && S.TEMPLATES.some(function (t) { return t.id === q; })) {
       state.data.template = q;
       if (!loadState()) state.data = templateAwareDefaults(S.sampleData(0, q));
@@ -99,6 +101,75 @@
 
   var DETAIL_FIELDS = ['name', 'title', 'company', 'email', 'phone', 'mobile', 'website', 'address', 'photo', 'logo'];
 
+  // Social inputs are generated from the NETWORKS list so they never desync.
+  function buildSocialFields() {
+    var wrap = $('#socialFields');
+    wrap.innerHTML = '';
+    S.NETWORKS.forEach(function (n) {
+      var field = document.createElement('div');
+      field.className = 'field';
+      field.innerHTML = '<label for="s_' + n.key + '">' + S.esc(n.label) + '</label>' +
+        '<input id="s_' + n.key + '" type="text" autocomplete="off" spellcheck="false">';
+      wrap.appendChild(field);
+      field.querySelector('input').placeholder = n.placeholder;
+    });
+  }
+
+  function bindSocialFields() {
+    S.NETWORKS.forEach(function (n) {
+      var input = $('#s_' + n.key);
+      input.value = state.data.socials[n.key] || '';
+      input.addEventListener('input', function () {
+        state.data.socials[n.key] = input.value;
+        render();
+      });
+    });
+  }
+
+  /* -------- role presets -------- */
+
+  function buildPresetSelect() {
+    var sel = $('#rolePreset');
+    S.ROLE_PRESETS.forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = p.label;
+      sel.appendChild(o);
+    });
+    sel.value = 'custom';
+    sel.addEventListener('change', function () {
+      applyRolePreset(sel.value);
+      sel.blur();
+    });
+  }
+
+  function applyRolePreset(id) {
+    var preset = S.rolePreset(id);
+    if (!preset || !preset.data) return;
+    var p = preset.data;
+    var keep = {
+      name: state.data.name, email: state.data.email,
+      phone: state.data.phone, mobile: state.data.mobile,
+      address: state.data.address, photo: state.data.photo, logo: state.data.logo
+    };
+    var blankSocials = {};
+    S.NETWORKS.forEach(function (n) { blankSocials[n.key] = ''; });
+
+    state.data.title = p.title || '';
+    state.data.company = p.company || '';
+    state.data.website = p.website || '';
+    state.data.socials = Object.assign(blankSocials, p.socials || {});
+    state.data.cta = Object.assign({ enabled: true, text: '', label: '', url: '' }, p.cta || {});
+    state.data.disclaimer = p.disclaimer || '';
+    if (preset.template) state.data.template = preset.template;
+    Object.keys(keep).forEach(function (k) {
+      if (keep[k] !== undefined) state.data[k] = keep[k];
+    });
+
+    refillForm();
+    toast('Preset applied: ' + preset.label.replace(/\s*—\s*/g, ' — '), 'ok');
+  }
+
   function bindInputs() {
     DETAIL_FIELDS.forEach(function (f) {
       var input = $('#f_' + f);
@@ -110,14 +181,7 @@
       });
     });
 
-    S.NETWORKS.forEach(function (n) {
-      var input = $('#s_' + n.key);
-      input.value = state.data.socials[n.key] || '';
-      input.addEventListener('input', function () {
-        state.data.socials[n.key] = input.value;
-        render();
-      });
-    });
+    bindSocialFields();
 
     // design controls
     var accent = $('#d_accent');
@@ -599,12 +663,22 @@
     if (!state.data.photo) {
       state.data.photo = S.monogramDataURL(state.data.name, state.design.accent, 240);
     }
+    buildSocialFields();
+    buildPresetSelect();
     bindInputs();
     initTabs();
     initTemplateGrid();
     initToolbar();
     initGuides();
     initBulk();
+
+    // deep link from the landing "who it's for" cards
+    var pendingPreset = params && params.get('preset');
+    if (pendingPreset && S.rolePreset(pendingPreset) && S.rolePreset(pendingPreset).data) {
+      applyRolePreset(pendingPreset);
+      $('#rolePreset').value = pendingPreset;
+    }
+
     refillForm(); // triggers first render
   }
 
