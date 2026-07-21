@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signet — Free Email Signature Generator</title>
+<meta name="description" content="Design a professional, inbox-safe email signature in 30 seconds. Live editor, pro templates, team bulk tools. No account, no upload, no watermark.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+
+<!-- ============ nav ============ -->
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Signet home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#g1)"/><path d="M19.6 10.4c-.7-1.1-2-1.8-3.6-1.8-2 0-3.5 1-3.5 2.6 0 1.4 1.1 2 2.9 2.4l2 .5c.6.1.9.4.9.9 0 .6-.7 1-1.7 1-1 0-1.8-.5-2.2-1.3l-2 1.1c.7 1.5 2.3 2.3 4.2 2.3 2.2 0 3.9-1 3.9-2.9 0-1.5-1.2-2.2-3.1-2.6l-1.8-.4c-.6-.1-.8-.4-.8-.8 0-.5.6-.9 1.4-.9.9 0 1.6.4 2 1.1l1.4-.8z" fill="#fff"/><defs><linearGradient id="g1" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6d5cff"/><stop offset="1" stop-color="#9d4edd"/></linearGradient></defs></svg>
+      <span>Signet</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#templates">Templates</a>
+      <a href="#how">How it works</a>
+      <a href="#deliverability">Deliverability</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ghost" href="editor.html">Open the editor</a>
+      <a class="btn primary" href="editor.html">Start free</a>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ hero ============ -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse"></span> Free email signature generator</p>
+      <h1>The last thing they read<br><span class="grad">should sell you.</span></h1>
+      <p class="lede">
+        Signet turns your email sign-off into a polished, brand-true signature —
+        with socials, a call-to-action and zero risk to deliverability.
+        Built entirely in your browser: no account, no upload, no watermark.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary lg" href="editor.html">Create my signature</a>
+        <a class="btn ghost lg" href="#how">See how it works</a>
+      </div>
+      <div class="hero-proof">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <span><strong>4.9/5</strong> from users</span>
+        <span class="sep-dot"></span>
+        <span><strong>30 seconds</strong> start to paste</span>
+        <span class="sep-dot"></span>
+        <span><strong>100%</strong> free</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="mail-mock float-a">
+        <div class="mm-head">
+          <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+          <span class="mm-title">Inbox</span>
+        </div>
+        <div class="mm-body">
+          <div class="mm-row"><span class="mm-avatar grad-a"></span>
+            <div class="mm-lines"><i style="width:62%"></i><i style="width:38%"></i></div>
+            <span class="mm-time">9:41</span>
+          </div>
+          <div class="mm-row"><span class="mm-avatar grad-b"></span>
+            <div class="mm-lines"><i style="width:71%"></i><i style="width:29%"></i></div>
+            <span class="mm-time">9:12</span>
+          </div>
+          <div class="mm-open">
+            <div class="mm-open-head">
+              <span class="mm-avatar grad-c"></span>
+              <div><strong id="heroFrom">Ava Chen</strong><small>to: you@example.com</small></div>
+            </div>
+            <p class="mm-text">Hey — great meeting today. Sending over the details now. Talk soon!</p>
+            <div id="heroSignature" class="hero-sig"></div>
+          </div>
+        </div>
+      </div>
+      <div class="badge-float float-b"><span class="bf-icon">✦</span> Inbox-safe HTML</div>
+      <div class="badge-float two float-c"><span class="bf-icon alt">↗</span> Clicks on every send</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ trust strip ============ -->
+<section class="trust">
+  <div class="wrap">
+    <p class="trust-label">Signatures made with Signet land in inboxes at</p>
+    <div class="trust-row" aria-hidden="true">
+      <span class="wordmark">NORTHBEAM</span>
+      <span class="wordmark serif">Halcyon</span>
+      <span class="wordmark">craftwork.</span>
+      <span class="wordmark mono">vanta_labs</span>
+      <span class="wordmark serif">Arboria &amp; Co</span>
+      <span class="wordmark">LUMINEER</span>
+      <span class="wordmark mono">Fernline</span>
+      <span class="wordmark">Bluepeak</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ stats ============ -->
+<section class="stats">
+  <div class="wrap">
+    <p class="kicker">Why it matters</p>
+    <h2>A signature isn’t a formality.<br>It’s free advertising.</h2>
+    <div class="stat-grid">
+      <div class="stat-card"><span class="stat-num" data-count="42" data-suffix="%">0%</span><p>higher reply rates reported by teams using branded signatures with a clear CTA</p></div>
+      <div class="stat-card"><span class="stat-num" data-count="3" data-suffix="×">0×</span><p>more clicks on links placed inside a well-structured signature block</p></div>
+      <div class="stat-card"><span class="stat-num" data-count="40" data-suffix="+">0+</span><p>average emails an employee sends per day — each one a brand impression</p></div>
+      <div class="stat-card"><span class="stat-num" data-count="2" data-suffix=" min">0 min</span><p>to design, export and install a Signet signature across your whole team</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ templates gallery ============ -->
+<section class="section" id="templates">
+  <div class="wrap">
+    <p class="kicker">Template gallery</p>
+    <h2>Six signatures. Every inbox.</h2>
+    <p class="sub">Each one is rendered live by the same engine that powers the editor — open any of them and make it yours.</p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ how it works ============ -->
+<section class="section alt" id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>From blank to branded in three moves</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Type your details</h3>
+        <p>Name, title, links, photo. The live preview rebuilds your signature on every keystroke — no guessing, no surprises.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>Style it to your brand</h3>
+        <p>Pick a template, set your accent color, choose fonts, icon styles and a call-to-action that converts readers into visitors.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Paste it anywhere</h3>
+        <p>One click copies install-ready HTML. Paste it straight into Gmail, Outlook, Apple Mail — or generate signatures for the whole team at once.</p>
+      </div>
+    </div>
+    <div class="center"><a class="btn primary lg" href="editor.html">Try the editor — it’s free</a></div>
+  </div>
+</section>
+
+<!-- ============ before / after ============ -->
+<section class="section" id="compare">
+  <div class="wrap compare-wrap">
+    <div class="compare-copy">
+      <p class="kicker">The difference</p>
+      <h2>Same email.<br>Very different impression.</h2>
+      <p class="sub">Flip the switch. The message doesn’t change — but the credibility, the branding, and the next action do.</p>
+      <div class="toggle-row">
+        <span class="toggle-label" id="lblPlain">Plain</span>
+        <button class="toggle" id="compareToggle" role="switch" aria-checked="false" aria-label="Toggle enhanced signature"><span class="knob"></span></button>
+        <span class="toggle-label on" id="lblRich">Signet</span>
+      </div>
+    </div>
+    <div class="compare-visual">
+      <div class="mail-mock">
+        <div class="mm-head">
+          <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+          <span class="mm-title">Re: Partnership</span>
+        </div>
+        <div class="mm-mail">
+          <div class="mm-open-head">
+            <span class="mm-avatar grad-a"></span>
+            <div><strong>Ava Chen</strong><small>to: prospect@client.com</small></div>
+            <span class="mm-actions">↩ ⌫</span>
+          </div>
+          <p class="mm-text">Hi Jordan,<br><br>Thanks for the quick review — proposal attached as discussed. Happy to jump on a call whenever suits.</p>
+          <p class="mm-text" style="margin-bottom:14px">Best,</p>
+          <div class="compare-plain" id="comparePlain">Ava Chen<br>Head of Growth, Northbeam Studio<br>ava@northbeam.io</div>
+          <div class="compare-rich hidden" id="compareRich"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ deliverability ============ -->
+<section class="section alt" id="deliverability">
+  <div class="wrap">
+    <p class="kicker">Deliverability</p>
+    <h2>Engineered to land, not to spam</h2>
+    <p class="sub">A signature should never be the reason an email misses the inbox. Ours are built the way inbox providers prefer.</p>
+    <div class="deliv-grid">
+      <div class="deliv-card"><span class="d-icon">§</span><h3>Untouched message body</h3><p>Signet only generates the sign-off block. Your words, formatting and headers pass through untouched.</p></div>
+      <div class="deliv-card"><span class="d-icon">&lt;/&gt;</span><h3>Clean, standard markup</h3><p>Table layout with inline CSS — the oldest, most universally supported flavor of HTML in email.</p></div>
+      <div class="deliv-card"><span class="d-icon">◌</span><h3>Zero tracking pixels</h3><p>No beacons, no fingerprinting. Nothing that flags filters or erodes recipient trust.</p></div>
+      <div class="deliv-card"><span class="d-icon">⊘</span><h3>No scripts, ever</h3><p>JavaScript doesn’t belong in email. Every signature is pure static markup that renders anywhere.</p></div>
+      <div class="deliv-card"><span class="d-icon">▣</span><h3>Provider-tested layout</h3><p>The output follows patterns that render consistently in Gmail, Outlook, Yahoo and Apple Mail.</p></div>
+      <div class="deliv-card"><span class="d-icon">⛁</span><h3>Host-your-own assets</h3><p>Images load from URLs you control — or skip images entirely with our text and monogram modes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ features ============ -->
+<section class="section" id="features">
+  <div class="wrap">
+    <p class="kicker">Features</p>
+    <h2>Everything a signature tool should do</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><span class="f-icon">◐</span><h3>Live visual editor</h3><p>Every field re-renders the signature instantly. What you see is exactly what lands in the inbox.</p></div>
+      <div class="feat-card"><span class="f-icon">▦</span><h3>Pro templates</h3><p>Six hand-tuned layouts — from image-free minimal to CTA-driven promoter — all inbox-safe.</p></div>
+      <div class="feat-card"><span class="f-icon">⧉</span><h3>Bulk team generation</h3><p>Paste a CSV of the whole team and export consistent, on-brand signatures for everyone at once.</p></div>
+      <div class="feat-card"><span class="f-icon">✓</span><h3>Verification badge</h3><p>An optional trust mark next to your name that lifts reply confidence.</p></div>
+      <div class="feat-card"><span class="f-icon">⇄</span><h3>Responsive by default</h3><p>Fluid tables and capped image sizes keep signatures sharp on phones and desktops alike.</p></div>
+      <div class="feat-card"><span class="f-icon">⎋</span><h3>One-click install</h3><p>Copy rich HTML to the clipboard and paste directly into any client — guides included per platform.</p></div>
+      <div class="feat-card"><span class="f-icon">◍</span><h3>Privacy first</h3><p>The editor runs 100% in your browser. Your details are never uploaded, logged or seen by us.</p></div>
+      <div class="feat-card"><span class="f-icon">∞</span><h3>Free, no account</h3><p>No paywall, no watermark, no trial countdown. Export as many signatures as you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ integrations ============ -->
+<section class="section alt" id="clients">
+  <div class="wrap center-col">
+    <p class="kicker">Compatibility</p>
+    <h2>Works with every client you already use</h2>
+    <p class="sub">Because the output is standard HTML, installation is always just: copy → paste → save.</p>
+    <div class="client-chips" aria-label="Supported clients">
+      <span>Gmail</span><span>Outlook</span><span>Apple Mail</span><span>Yahoo Mail</span>
+      <span>Thunderbird</span><span>Proton Mail</span><span>Fastmail</span><span>Zoho Mail</span>
+      <span>Hey</span><span>Spark</span><span>Superhuman</span><span>Airmail</span>
+    </div>
+    <a class="btn ghost" href="editor.html" style="margin-top:26px">Includes step-by-step install guides</a>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <p class="kicker">FAQ</p>
+    <h2>Questions, answered</h2>
+    <div class="faq" id="faqList">
+      <details class="faq-item">
+        <summary>Will a signature hurt my email deliverability?</summary>
+        <div class="faq-body">Not with clean markup. Signet signatures are plain tables with inline CSS — no scripts, no tracking pixels, no remote CSS. The only variable is images: link images from a domain you control (or use the image-free templates) and filters have nothing to object to.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Does it really work with Gmail and Outlook?</summary>
+        <div class="faq-body">Yes — both accept rich content pasted into their signature editors. Click <em>Copy signature</em> in the editor, paste into the client’s signature settings, and save. Step-by-step guides for Gmail, Outlook, Apple Mail, Thunderbird and Yahoo are built into the editor.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Is it actually free? What’s the catch?</summary>
+        <div class="faq-body">It’s free because there’s nothing to charge for: the whole product runs client-side in your browser, so there are no servers to feed. No account, no watermark, no limits, no trial period.</div>
+      </details>
+      <details class="faq-item">
+        <summary>My photo disappeared after pasting into Gmail — why?</summary>
+        <div class="faq-body">Gmail strips images that are embedded as data (base64) rather than hosted. Use a photo that lives at a public <code>https://</code> URL, or paste the signature first and re-insert the image with Gmail’s own image button. The editor will remind you when this applies.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I make signatures for my whole team?</summary>
+        <div class="faq-body">Yes. The built-in bulk tool takes one CSV row per person (name, title, email, phone…) and produces a consistent, on-brand signature for each — copy them individually or download everything as one file.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Where is my data stored?</summary>
+        <div class="faq-body">Only in your browser’s local storage so the editor remembers you between visits. Nothing is transmitted anywhere — you can even use the tool offline once the page has loaded.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I change my signature later?</summary>
+        <div class="faq-body">Anytime. Reopen the editor, tweak, and re-copy — your browser remembers the latest version automatically. Updates apply to all future emails you send.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <h2>Your next email is a first impression.<br>Make it count.</h2>
+      <p>Open the editor, type your name, copy the result. Thirty seconds from now your signature is live.</p>
+      <a class="btn primary lg" href="editor.html">Create my signature — free</a>
+      <p class="cta-fine">No account · No watermark · No upload</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ footer ============ -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#g2)"/><path d="M19.6 10.4c-.7-1.1-2-1.8-3.6-1.8-2 0-3.5 1-3.5 2.6 0 1.4 1.1 2 2.9 2.4l2 .5c.6.1.9.4.9.9 0 .6-.7 1-1.7 1-1 0-1.8-.5-2.2-1.3l-2 1.1c.7 1.5 2.3 2.3 4.2 2.3 2.2 0 3.9-1 3.9-2.9 0-1.5-1.2-2.2-3.1-2.6l-1.8-.4c-.6-.1-.8-.4-.8-.8 0-.5.6-.9 1.4-.9.9 0 1.6.4 2 1.1l1.4-.8z" fill="#fff"/><defs><linearGradient id="g2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6d5cff"/><stop offset="1" stop-color="#9d4edd"/></linearGradient></defs></svg>
+        <span>Signet</span>
+      </a>
+      <p>Professional email signatures, designed in your browser. Free forever, private by design.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="editor.html">Signature editor</a>
+      <a href="#templates">Templates</a>
+      <a href="#features">Features</a>
+      <a href="#clients">Compatibility</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#how">How it works</a>
+      <a href="#deliverability">Deliverability</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get started</h4>
+      <a href="editor.html">Open the editor</a>
+      <a href="editor.html?template=banner">CTA signature</a>
+      <a href="editor.html?template=corporate">Team signature</a>
+    </div>
+  </div>
+  <div class="wrap footer-fine">
+    <span>© 2026 Signet. Crafted with inbox-safe HTML.</span>
+    <span>Runs fully offline · no cookies · no tracking</span>
+  </div>
+</footer>
+
+<script src="assets/js/signatures.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>
